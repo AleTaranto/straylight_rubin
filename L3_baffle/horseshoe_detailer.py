@@ -185,6 +185,16 @@ class HorseshoeAvoidanceDetailer(BaseDetailer):
             bmv = np.asarray(data["B-V"][mask], dtype=float) if has_bmv else np.full(len(ra_deg), np.nan)
             ub = np.asarray(data["U-B"][mask], dtype=float) if has_ub else np.full(len(ra_deg), np.nan)
 
+            # Per-band magnitudes precomputed by make_horseshoe_catalog.py (the
+            # "redcolor" model: Cousins V-I for r/i/z plus the_monster DES->ComCam
+            # colour terms). Far more accurate than the B-V relations below for red
+            # stars, which are the main horseshoe culprits.
+            precomputed = {
+                b: np.asarray(data[f"mag_{b}"][mask], dtype=float)
+                for b in ["u", "g", "r", "i", "z", "y"]
+                if f"mag_{b}" in data.names
+            }
+
         self.star_mags = {"V": vmag}
 
         # ------------------------------------------------------------------
@@ -227,6 +237,11 @@ class HorseshoeAvoidanceDetailer(BaseDetailer):
         mu = np.isfinite(bmv) & np.isfinite(ub)
         umag[mu] = vmag[mu] + bmv[mu] + ub[mu] - 0.7
         self.star_mags["u"] = umag
+
+        # A catalogue carrying mag_<band> columns overrides the relations above.
+        self.precomputed_bands = sorted(precomputed)
+        for b, m in precomputed.items():
+            self.star_mags[b] = np.where(np.isfinite(m), m, self.star_mags[b])
 
         # Convert to 3D Cartesian unit vectors for fast spatial indexing
         ra_rad = np.radians(ra_deg)

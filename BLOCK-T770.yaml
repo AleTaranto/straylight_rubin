@@ -1,0 +1,69 @@
+name: "5_Targets_With_7236_Az_Offset"
+program: "BLOCK-TEST"
+
+# Definizione riutilizzabile dell'offset fisso
+fixed_az_offset: &offset_cfg
+  az: 7236.0
+  el: 0.0
+  relative: false
+
+scripts:
+  # Target 1
+  - path: "maintel/track_target.py"
+    standard: true
+    config:
+      target_name: "Target_1"
+      ra: "10:00:00.0"
+      dec: "-30:00:00.0"
+      rot_sky: 0.0
+  - path: "maintel/offset_mtcs.py"
+    standard: true
+    config: *offset_cfg
+
+  # Target 2
+  - path: "maintel/track_target.py"
+    standard: true
+    config:
+      target_name: "Target_2"
+      ra: "10:15:00.0"
+      dec: "-31:00:00.0"
+      rot_sky: 0.0
+  - path: "maintel/offset_mtcs.py"
+    standard: true
+    config: *offset_cfg
+
+  # Target 3
+  - path: "maintel/track_target.py"
+    standard: true
+    config:
+      target_name: "Target_3"
+      ra: "10:30:00.0"
+      dec: "-32:00:00.0"
+      rot_sky: 0.0
+  - path: "maintel/offset_mtcs.py"
+    standard: true
+    config: *offset_cfg
+
+  # Target 4
+  - path: "maintel/track_target.py"
+    standard: true
+    config:
+      target_name: "Target_4"
+      ra: "10:45:00.0"
+      dec: "-33:00:00.0"
+      rot_sky: 0.0
+  - path: "maintel/offset_mtcs.py"
+    standard: true
+    config: *offset_cfg
+
+  # Target 5
+  - path: "maintel/track_target.py"
+    standard: true
+    config:
+      target_name: "Target_5"
+      ra: "11:00:00.0"
+      dec: "-34:00:00.0"
+      rot_sky: 0.0
+  - path: "maintel/offset_mtcs.py"
+    standard: true
+    config: *offset_cfg
